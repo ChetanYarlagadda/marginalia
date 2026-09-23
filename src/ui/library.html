@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Marginalia · Library</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="library.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot" style="background:var(--yellow);width:12px;height:12px"></span>
+      <span>Marginalia</span>
+    </div>
+    <div class="searchwrap">
+      <input type="search" id="q" placeholder="Search titles, text, notes and highlights…  (press /)" autocomplete="off">
+    </div>
+    <select id="sort" title="Sort">
+      <option value="recent">Newest first</option>
+      <option value="oldest">Oldest first</option>
+      <option value="title">Title A–Z</option>
+      <option value="longest">Longest read</option>
+      <option value="highlights">Most highlights</option>
+    </select>
+    <button class="btn ghost" id="theme" title="Toggle theme">◐</button>
+    <button class="btn ghost" id="export" title="Export everything as JSON">Export</button>
+    <button class="btn ghost" id="importBtn" title="Import a Marginalia export">Import</button>
+    <input type="file" id="importFile" accept="application/json" hidden>
+  </header>
+
+  <aside class="sidebar">
+    <nav id="filters"></nav>
+    <div class="sect">
+      <div class="sect-h">Tags</div>
+      <div id="tags" class="cloud"></div>
+    </div>
+    <div class="sect">
+      <div class="sect-h">Sites</div>
+      <div id="domains" class="cloud"></div>
+    </div>
+    <div class="sect storage">
+      <div class="sect-h">Storage</div>
+      <div id="storage" class="tiny muted"></div>
+      <button class="btn ghost tiny" id="persist" style="margin-top:6px">Request persistent storage</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="listhead">
+      <span id="count" class="muted tiny"></span>
+      <span class="spacer"></span>
+      <div class="colorfilter" id="colorfilter"></div>
+    </div>
+    <div id="list" class="list"></div>
+  </main>
+</div>
+
+<!-- Reader overlay -->
+<div class="reader" id="reader" hidden>
+  <div class="rtop">
+    <button class="btn ghost" id="rback">← Library</button>
+    <div class="rtitle" id="rtitle"></div>
+    <span class="spacer"></span>
+    <button class="btn ghost" id="rstar" title="Star">☆</button>
+    <button class="btn ghost" id="rread" title="Mark read">Mark read</button>
+    <button class="btn ghost" id="rmd" title="Export as Markdown">Markdown</button>
+    <a class="btn ghost" id="rorig" target="_blank" rel="noopener">Original ↗</a>
+    <button class="btn ghost danger" id="rdel" title="Delete">Delete</button>
+  </div>
+  <div class="rbody">
+    <iframe id="frame" title="Saved page"
+            sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
+            referrerpolicy="no-referrer"></iframe>
+    <aside class="rside">
+      <div class="rside-h">
+        <span id="hcount">Highlights</span>
+        <button class="btn ghost tiny" id="hcopy" title="Copy all highlights">Copy all</button>
+      </div>
+      <div id="hlist" class="hlist"></div>
+      <div class="rside-h" style="margin-top:14px">Tags</div>
+      <input type="text" id="rtags" placeholder="comma, separated, tags">
+      <div class="rside-h" style="margin-top:14px">Notes on this page</div>
+      <textarea id="rnote" rows="4" placeholder="Your thoughts…"></textarea>
+      <div id="rmeta" class="tiny muted" style="margin-top:12px"></div>
+    </aside>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="../lib/util.js"></script>
+<script src="../lib/db.js"></script>
+<script src="library.js"></script>
+</body>
+</html>

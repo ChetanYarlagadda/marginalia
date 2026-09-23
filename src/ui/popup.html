@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="theme.css">
+  <style>
+    body{width:352px}
+    header{display:flex;align-items:center;gap:8px;padding:12px 13px 10px;border-bottom:1px solid var(--line)}
+    header .name{font-weight:700;letter-spacing:-.01em}
+
+    /* --- the master switch --- */
+    .master{display:flex;align-items:center;gap:11px;padding:11px 13px;background:var(--bg-2);
+      border-bottom:1px solid var(--line)}
+    .master .lbl{font-weight:600;font-size:13px}
+    .toggle{position:relative;flex:0 0 auto;width:40px;height:23px;cursor:pointer}
+    .toggle input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+    .track{position:absolute;inset:0;background:var(--line-2);border-radius:999px;transition:background .16s}
+    .knob{position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:#fff;
+      box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .16s}
+    .toggle input:checked + .track{background:var(--good)}
+    .toggle input:checked + .track .knob{transform:translateX(17px)}
+    .toggle input:focus-visible + .track{outline:2px solid var(--accent);outline-offset:2px}
+
+    .body{padding:12px 13px}
+    .body.dim{opacity:.4;pointer-events:none}
+    .title{font-weight:600;line-height:1.35;max-height:2.7em;overflow:hidden;margin-bottom:3px}
+    .meta{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 12px}
+    .actions{display:flex;gap:7px}
+    .actions .btn{flex:1;justify-content:center}
+    .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:11px}
+    .row label{font-size:12.5px;color:var(--fg-2)}
+    .row select{width:auto;font-size:12px;padding:4px 6px}
+    .colors{display:flex;gap:6px;margin-top:6px}
+    .sw{width:26px;height:26px;border-radius:7px;border:2px solid transparent;cursor:pointer}
+    .sw[aria-pressed="true"]{border-color:var(--fg)}
+    .hls{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;max-height:180px;overflow:auto}
+    .hl{display:flex;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:12.5px;line-height:1.45}
+    .hl:last-child{border-bottom:0}
+    .hl .txt{flex:1;cursor:pointer}
+    .hl .txt:hover{color:var(--accent)}
+    .hl .note{color:var(--fg-2);font-style:italic;margin-top:3px}
+    footer{display:flex;justify-content:space-between;align-items:center;padding:9px 13px;
+      border-top:1px solid var(--line);background:var(--bg-2)}
+    .warn{border:1px solid var(--warn);color:var(--fg);padding:8px 10px;border-radius:8px;
+      font-size:12.5px;margin-bottom:10px;background:color-mix(in srgb,var(--warn) 13%,transparent)}
+    .offnote{padding:13px;font-size:12.5px;color:var(--fg-2);text-align:center;line-height:1.55}
+    .empty{color:var(--fg-2);font-size:12.5px;padding:6px 0}
+    hr.sep{border:0;border-top:1px solid var(--line);margin:12px 0 0}
+  </style>
+</head>
+<body>
+  <header>
+    <span class="dot" style="background:var(--yellow);width:11px;height:11px"></span>
+    <span class="name">Marginalia</span>
+    <span id="state" class="chip" style="margin-left:auto">…</span>
+  </header>
+
+  <div class="master">
+    <label class="toggle" title="Turn Marginalia on or off everywhere">
+      <input type="checkbox" id="master" checked>
+      <span class="track"><span class="knob"></span></span>
+    </label>
+    <div>
+      <div class="lbl" id="masterLabel">On</div>
+      <div class="tiny muted" id="masterSub">Highlighting and saving active</div>
+    </div>
+  </div>
+
+  <div id="offnote" class="offnote" hidden>
+    Marginalia is off everywhere. Nothing is captured, no highlights are shown,
+    and no saved pages are touched — your archive is untouched and comes back
+    when you switch it on.
+  </div>
+
+  <div class="body" id="main">
+    <div id="warn" class="warn" hidden></div>
+    <div class="title" id="title">Loading…</div>
+    <div class="tiny muted" id="domain"></div>
+
+    <div class="meta" id="meta"></div>
+
+    <div class="actions">
+      <button class="btn primary" id="save">Save page</button>
+      <button class="btn" id="open" hidden>Open saved</button>
+    </div>
+
+    <hr class="sep">
+
+    <div class="row">
+      <label for="siteoff">Off on <b id="sitehost">this site</b></label>
+      <label class="toggle" style="width:34px;height:20px">
+        <input type="checkbox" id="siteoff">
+        <span class="track"><span class="knob" style="width:14px;height:14px"></span></span>
+      </label>
+    </div>
+
+    <div class="row">
+      <label for="toolbarMode">Selection toolbar</label>
+      <select id="toolbarMode">
+        <option value="selection">On text select</option>
+        <option value="manual">Only with Alt+H</option>
+      </select>
+    </div>
+
+    <div class="row" style="display:block">
+      <label>Default highlight colour</label>
+      <div class="colors" id="colors"></div>
+    </div>
+
+    <div id="hls" class="hls"></div>
+  </div>
+
+  <footer>
+    <button class="btn ghost" id="library">Library</button>
+    <span class="tiny muted" id="stats"></span>
+  </footer>
+
+  <script src="../lib/util.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
