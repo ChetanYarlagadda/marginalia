@@ -1,4 +1,26 @@
-# Marginalia
+<!-- header:start -->
+<div align="center">
+
+<img src=".github/assets/banner.png" alt="Highlights that survive a site redesign A Chrome and Edge extension that saves articles and highlights offline, with no account or server." width="100%">
+
+<br>
+
+![platform: Chrome MV3](https://img.shields.io/badge/platform-Chrome_MV3-1b1b1f?style=flat-square)
+![storage: IndexedDB](https://img.shields.io/badge/storage-IndexedDB-1b1b1f?style=flat-square)
+![render: CSS Highlight API](https://img.shields.io/badge/render-CSS_Highlight_API-1b1b1f?style=flat-square)
+![tests: Playwright](https://img.shields.io/badge/tests-Playwright-1b1b1f?style=flat-square)
+[![license: MIT](https://img.shields.io/badge/license-MIT-1b1b1f?style=flat-square)](LICENSE)
+
+**[Use](#use)** · **[How it works](#how-it-works)** · **[Known limits](#known-limits)** · **[Roadmap](#roadmap)**
+
+</div>
+<!-- header:end -->
+
+## What this is
+
+Marginalia is a browser extension for saving web articles and highlighting text in them, like a marker pen for the web. Everything is stored on your own computer and can be read back offline. No account is needed and nothing is sent anywhere.
+
+Highlights are stored as **text positions plus surrounding context**, not as page elements, so they are found again after a site changes its layout. Saved pages open in a **sandboxed frame** that cannot reach the archive.
 
 A local-first web clipper and highlighter for Chrome/Edge. Save any article,
 highlight text with the mouse, read it all back offline. Nothing leaves the
@@ -90,3 +112,9 @@ Three design decisions worth knowing:
 - PDF capture via pdf.js with the same annotation model
 - Change detection: re-fetch and diff against the saved snapshot
 - Optional mirror to a real folder on disk via the File System Access API
+
+---
+
+<div align="center">
+<sub>Built by <a href="https://chetansaiyarlagadda.com">Chetan Sai Yarlagadda</a> · <a href="https://github.com/ChetanYarlagadda">more projects</a></sub>
+</div>
